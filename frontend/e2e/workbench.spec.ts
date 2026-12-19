@@ -31,7 +31,7 @@ test("uploads, compares, reconciles and downloads a report", async ({ page }) =>
   await expect(recordDrawer.getByText("Ravi K")).toBeVisible();
   await page.getByRole("button", { name: /Accept new/ }).click();
   await page.getByRole("button", { name: "Confirm decision" }).click();
-  await expect(recordDrawer.getByText("accept new")).toBeVisible();
+  await expect(recordDrawer.getByRole("heading", { name: "accept new", exact: true })).toBeVisible();
   await recordDrawer.getByRole("button", { name: "Close record details" }).click();
 
   await page.getByLabel("Report format").selectOption("html");
