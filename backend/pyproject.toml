@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datatwin"
+version = "0.1.0"
+description = "Local-first CSV and Excel comparison and reconciliation workbench"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi>=0.156,<0.157",
+  "uvicorn[standard]>=0.35,<1",
+  "pydantic>=2.12,<3",
+  "SQLAlchemy>=2.0.45,<2.1",
+  "alembic>=1.17,<2",
+  "pandas>=3.0,<3.2",
+  "numpy>=2.3,<3",
+  "pyarrow>=25,<27",
+  "openpyxl>=3.1.5,<4",
+  "python-multipart>=0.0.20,<0.1",
+  "argon2-cffi>=25,<26",
+  "itsdangerous>=2.2,<3",
+  "psutil>=7.1,<8",
+  "python-dotenv>=1.1,<2",
+  "rapidfuzz>=3.14,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9",
+  "pytest-cov>=6.2,<7",
+  "hypothesis>=6.148,<7",
+  "httpx2>=2.16,<3",
+  "ruff>=0.14,<1",
+  "mypy>=1.18,<2",
+  "types-openpyxl>=3.1,<4",
+  "pandas-stubs>=3,<4",
+]
+postgres = ["psycopg[binary]>=3.2,<4"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+  "integration: API and persistence integration tests",
+  "performance: explicit performance/benchmark checks",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+ignore = ["B008", "E501", "S101", "S603", "S607"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+check_untyped_defs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+

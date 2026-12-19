@@ -1,0 +1,55 @@
+services:
+  datatwin:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      DATATWIN_MODE: hosted
+      DATATWIN_DATA_DIR: /data
+      DATATWIN_SECRET_KEY: ${DATATWIN_SECRET_KEY:?Set a random secret of at least 32 bytes}
+      DATATWIN_ALLOWED_HOSTS: ${DATATWIN_ALLOWED_HOSTS:?Set the public hostname}
+      DATATWIN_ALLOWED_ORIGINS: ${DATATWIN_ALLOWED_ORIGINS:?Set the HTTPS browser origin}
+      DATATWIN_SECURE_COOKIES: "true"
+      DATATWIN_MAX_ACTIVE_JOBS: ${DATATWIN_MAX_ACTIVE_JOBS:-1}
+      DATATWIN_MAX_UPLOAD_BYTES: ${DATATWIN_MAX_UPLOAD_BYTES:-104857600}
+      DATATWIN_MAX_ROWS: ${DATATWIN_MAX_ROWS:-250000}
+      DATATWIN_MAX_RESULT_STORAGE_BYTES: ${DATATWIN_MAX_RESULT_STORAGE_BYTES:-1073741824}
+    expose:
+      - "8000"
+    volumes:
+      - datatwin_data:/data
+    restart: unless-stopped
+    mem_limit: 3g
+    cpus: 2.0
+    stop_grace_period: 2m
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      DATATWIN_HOSTNAME: ${DATATWIN_HOSTNAME:?Set the DNS hostname pointing to this host}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile.example:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      datatwin:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  datatwin_data:
+  caddy_data:
+  caddy_config:

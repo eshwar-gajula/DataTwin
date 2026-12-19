@@ -1,0 +1,26 @@
+services:
+  datatwin:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      DATATWIN_MODE: local
+      DATATWIN_DATA_DIR: /data
+      DATATWIN_ALLOWED_HOSTS: 127.0.0.1,localhost
+      DATATWIN_ALLOWED_ORIGINS: http://127.0.0.1:8010,http://localhost:8010
+    ports:
+      - "127.0.0.1:8010:8000"
+    volumes:
+      - datatwin_data:/data
+    restart: unless-stopped
+    mem_limit: 4g
+    cpus: 2.0
+    stop_grace_period: 2m
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+
+volumes:
+  datatwin_data:
