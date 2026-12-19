@@ -14,6 +14,7 @@ The separate intake showcase and its local data were archived outside the projec
 - The 100,000-row synthetic smoke benchmark verified ground truth in 15.20 seconds, with 268,398,592 bytes peak sampled RSS. It processed 100,011 and 100,001 rows. This measurement applies to the width-8 fixture and this host.
 - An npm audit found a critical Vite development-server advisory. Vite was updated to 8.4.4, and the frontend tests, production build and both browser journeys passed again. The subsequent npm audit reported zero vulnerabilities.
 - Container readiness probes were adjusted to supply the configured host and HTTPS proxy scheme in hosted mode. Both Compose configurations passed validation with test settings. Direct local and hosted-mode HTTP smoke checks passed against the built interface and readiness endpoint. Windows temporary-directory cleanup hit a file lock after the hosted smoke check. Container execution and hosted deployment require separate validation on a Docker-capable host because the Docker Linux engine was unavailable.
+- The first GitHub Actions run exposed an ambiguous Playwright selector. The selector was corrected and the subsequent [CI run](https://github.com/eshwar-gajula/DataTwin/actions/runs/50489498167) passed the frontend and both Python backend jobs.
 
 ## 2026-11-22 workbench refresh
 
@@ -67,7 +68,7 @@ The synthetic fixtures include deliberate duplicate and null-key rows. The 1M be
 
 - Both Docker Compose files pass `docker compose config --quiet`. Docker Desktop is installed, but its Linux engine did not start. Docker reported that the engine pipe was missing, and wsl --status reported that WSL is not supported with the current machine configuration. Container builds and amd64/arm64 image runs were therefore not possible. Configuration and the OCI archive command are documented.
 - A clean locked uv sync was attempted, but package downloads repeatedly retried and the install was stopped. The lock resolves and passes its check; a fresh uv installation is not claimed as completed here.
-- The GitHub Actions workflow is configured to run the locked Python matrix, frontend checks, browser journey, and 100K benchmark, but this workspace cannot report a remote CI result.
+- The earlier local verification predates the successful GitHub Actions run recorded in the consolidation section above.
 - No cloud account, paid resource, or public deployment was created. Provider free capacity and billing are not guaranteed; see docs/DEPLOYMENT.md.
 - No professional security audit or penetration test has been run. Hosted operation remains a single-node deployment that requires operator-managed TLS, patching, backups, and access controls.
 - The engine keeps input frames and key indexes in memory. The benchmark demonstrates this synthetic width-8 workload only, not a general one-million-row capacity guarantee.
